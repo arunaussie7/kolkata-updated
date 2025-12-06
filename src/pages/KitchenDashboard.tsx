@@ -99,70 +99,73 @@ const KitchenDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-slate-900 border-b border-slate-800">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div className="bg-card border-b shadow-sm sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-6 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Kitchen Dashboard</h1>
-            <p className="text-slate-400 text-sm">Manage orders and menu</p>
+            <h1 className="text-3xl font-bold">Kitchen Dashboard</h1>
+            <p className="text-muted-foreground text-sm mt-1">Manage orders and menu</p>
           </div>
-          <Button variant="ghost" onClick={handleLogout} className="gap-2">
+          <Button variant="outline" onClick={handleLogout} className="gap-2">
             <LogOut className="h-4 w-4" />
             Logout
           </Button>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-8">
         <Tabs defaultValue="orders" className="w-full">
-          <TabsList className="grid w-full max-w-md grid-cols-2 mb-6">
+          <TabsList className="grid w-full max-w-md grid-cols-2 mb-8">
             <TabsTrigger value="orders">Orders</TabsTrigger>
             <TabsTrigger value="menu">Menu</TabsTrigger>
           </TabsList>
 
           <TabsContent value="orders" className="space-y-4">
             {orders.length === 0 ? (
-              <Card className="p-12 text-center bg-slate-900 border-slate-800">
-                <Clock className="h-12 w-12 mx-auto mb-4 text-slate-600" />
-                <p className="text-slate-400">No orders yet</p>
+              <Card className="p-12 text-center">
+                <Clock className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+                <p className="text-muted-foreground text-lg">No orders yet</p>
+                <p className="text-sm text-muted-foreground mt-2">New orders will appear here</p>
               </Card>
             ) : (
-              <div className="grid gap-4">
+              <div className="grid gap-6">
                 {orders.map(order => (
-                  <Card key={order.id} className="p-6 bg-slate-900 border-slate-800">
+                  <Card key={order.id} className="p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-xl font-bold">Order</h3>
+                          <h3 className="text-xl font-bold">Order {order.id}</h3>
                           <Badge 
-                            variant={order.status === 'pending' ? 'destructive' : 'secondary'}
+                            variant={order.status === 'pending' ? 'destructive' : order.status === 'ready' ? 'default' : 'secondary'}
                             className="capitalize"
                           >
                             {order.status}
                           </Badge>
                         </div>
-                        <p className="text-sm text-slate-400">Order ID: {order.id} • {new Date(order.timestamp).toLocaleTimeString()}</p>
+                        <p className="text-sm text-muted-foreground">{new Date(order.timestamp).toLocaleString()}</p>
                       </div>
                       {getStatusButton(order)}
                     </div>
 
-                    <div className="space-y-2 mb-4">
+                    <div className="space-y-2 mb-4 bg-muted/50 p-4 rounded-lg">
                       {order.items.map(item => (
                         <div key={item.id} className="flex justify-between text-sm">
-                          <span>{item.quantity}x {item.name}</span>
-                          <span className="text-slate-400">${(item.price * item.quantity).toFixed(2)}</span>
+                          <span className="font-medium">{item.quantity}x {item.name}</span>
+                          <span className="text-muted-foreground">₹{(item.price * item.quantity).toFixed(2)}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="pt-4 border-t border-slate-800">
-                      <div className="flex justify-between font-bold">
-                        <span>Total</span>
-                        <span className="text-primary">${order.total.toFixed(2)}</span>
-                      </div>
-                      <div className="mt-2">
-                        <Badge variant={order.paid ? 'secondary' : 'destructive'}>{order.paid ? 'Paid' : 'Pending Payment'}</Badge>
+                    <div className="pt-4 border-t">
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <p className="text-sm text-muted-foreground mb-1">Total</p>
+                          <p className="text-2xl font-bold text-primary">₹{order.total.toFixed(2)}</p>
+                        </div>
+                        <Badge variant={order.paid ? 'default' : 'destructive'} className="text-sm px-3 py-1">
+                          {order.paid ? 'Paid' : 'Pending Payment'}
+                        </Badge>
                       </div>
                     </div>
                   </Card>
@@ -171,8 +174,8 @@ const KitchenDashboard = () => {
             )}
           </TabsContent>
 
-          <TabsContent value="menu">
-            <Card className="p-6 bg-slate-900 border-slate-800">
+          <TabsContent value="menu" className="space-y-6">
+            <Card className="p-6 shadow-sm">
               <h2 className="text-xl font-bold mb-6">Add New Menu Item</h2>
               
               <div className="space-y-4">
@@ -183,17 +186,15 @@ const KitchenDashboard = () => {
                       placeholder="e.g., Grilled Salmon"
                       value={newItem.name}
                       onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
-                      className="bg-slate-800 border-slate-700"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Price *</Label>
+                    <Label>Price (₹) *</Label>
                     <Input
                       type="number"
                       placeholder="0.00"
                       value={newItem.price}
                       onChange={(e) => setNewItem({ ...newItem, price: e.target.value })}
-                      className="bg-slate-800 border-slate-700"
                     />
                   </div>
                 </div>
@@ -201,7 +202,7 @@ const KitchenDashboard = () => {
                 <div className="space-y-2">
                   <Label>Category *</Label>
                   <select
-                    className="bg-slate-800 border border-slate-700 rounded-md h-10 px-3 w-full"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     value={newItem.category}
                     onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
                   >
@@ -217,7 +218,6 @@ const KitchenDashboard = () => {
                     placeholder="Describe the dish..."
                     value={newItem.description}
                     onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
-                    className="bg-slate-800 border-slate-700"
                     rows={3}
                   />
                 </div>
@@ -228,34 +228,39 @@ const KitchenDashboard = () => {
                     placeholder="https://..."
                     value={newItem.image}
                     onChange={(e) => setNewItem({ ...newItem, image: e.target.value })}
-                    className="bg-slate-800 border-slate-700"
                   />
                 </div>
 
-                <Button onClick={handleAddMenuItem} className="w-full gap-2">
+                <Button onClick={handleAddMenuItem} className="w-full gap-2" size="lg">
                   <Plus className="h-4 w-4" />
                   Add Menu Item
                 </Button>
               </div>
             </Card>
 
-            <div className="grid md:grid-cols-2 gap-4 mt-4">
-              {menu.map(m => (
-                <Card key={m.id} className="p-4 bg-slate-900 border-slate-800">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-semibold">{m.name}</p>
-                      <p className="text-xs text-slate-400 capitalize">{m.category}</p>
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Current Menu Items</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {menu.map(m => (
+                  <Card key={m.id} className="p-4 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <p className="font-semibold text-base">{m.name}</p>
+                        <p className="text-xs text-muted-foreground capitalize mt-1">{m.category}</p>
+                        {m.description && (
+                          <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{m.description}</p>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge>${m.price.toFixed(2)}</Badge>
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t">
+                      <Badge variant="secondary" className="text-sm">₹{m.price.toFixed(2)}</Badge>
                       <Button variant="ghost" size="icon" onClick={() => { api.deleteMenu(m.id); toast.success('Deleted'); }}>
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     </div>
-                  </div>
-                </Card>
-              ))}
+                  </Card>
+                ))}
+              </div>
             </div>
           </TabsContent>
         </Tabs>

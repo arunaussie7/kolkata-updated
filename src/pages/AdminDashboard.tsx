@@ -144,7 +144,7 @@ const AdminDashboard = () => {
                   <div key={m.id} className="flex items-center justify-between p-4 bg-muted rounded-lg">
                     <div>
                       <p className="font-semibold">{m.name}</p>
-                      <p className="text-sm text-muted-foreground capitalize">{m.category} • ${m.price.toFixed(2)}</p>
+                      <p className="text-sm text-muted-foreground capitalize">{m.category} • ₹{m.price.toFixed(2)}</p>
                     </div>
                     <div className="flex gap-2 items-center">
                       <select
@@ -303,7 +303,7 @@ const AdminDashboard = () => {
                     <p className="text-sm text-muted-foreground capitalize">{order.status}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold">${order.total.toFixed(2)}</p>
+                    <p className="font-semibold">₹{order.total.toFixed(2)}</p>
                     <div className="mt-1">
                       <Button size="sm" variant={order.paid ? 'secondary' : 'default'} onClick={() => markPaid(order.id, !order.paid)}>
                         {order.paid ? 'Mark Unpaid' : 'Mark Paid'}

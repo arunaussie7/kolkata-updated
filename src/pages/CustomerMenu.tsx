@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ShoppingCart, Plus } from 'lucide-react';
+import { ShoppingCart, Plus, LogIn } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { MenuItem } from '@/types';
 import { api, subscribeDbChange } from '@/lib/api';
@@ -37,19 +37,29 @@ const CustomerMenu = () => {
               <h1 className="text-2xl font-bold">Menu</h1>
               <p className="text-muted-foreground text-sm">Select items to order</p>
             </div>
-            <Button
-              onClick={() => navigate(`/cart`)}
-              className="gap-2"
-              disabled={items.length === 0}
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {items.length > 0 && (
-                <Badge variant="secondary" className="ml-1">
-                  {items.length}
-                </Badge>
-              )}
-              ${total.toFixed(2)}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                onClick={() => navigate(`/login`)}
+                className="gap-2"
+              >
+                <LogIn className="h-4 w-4" />
+                Staff Login
+              </Button>
+              <Button
+                onClick={() => navigate(`/cart`)}
+                className="gap-2"
+                disabled={items.length === 0}
+              >
+                <ShoppingCart className="h-5 w-5" />
+                {items.length > 0 && (
+                  <Badge variant="secondary" className="ml-1">
+                    {items.length}
+                  </Badge>
+                )}
+                ₹{total.toFixed(2)}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -91,7 +101,7 @@ const CustomerMenu = () => {
                   <Badge variant="secondary" className="capitalize">{item.category}</Badge>
                 </div>
                 <div className="flex items-center justify-between mt-4">
-                  <span className="text-xl font-bold text-primary">${item.price.toFixed(2)}</span>
+                  <span className="text-xl font-bold text-primary">₹{item.price.toFixed(2)}</span>
                   <Button
                     size="sm"
                     onClick={() => addItem(item)}

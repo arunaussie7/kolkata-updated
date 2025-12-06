@@ -40,13 +40,13 @@ const Payment = () => {
             {billLines.map((l, idx) => (
               <div key={idx} className="flex justify-between text-sm">
                 <span>{l.qty}x {l.name}</span>
-                <span>${l.amount.toFixed(2)}</span>
+                <span>₹{l.amount.toFixed(2)}</span>
               </div>
             ))}
           </div>
           <div className="border-t mt-4 pt-4 flex justify-between font-bold">
             <span>Total</span>
-            <span className="text-primary">${total.toFixed(2)}</span>
+            <span className="text-primary">₹{total.toFixed(2)}</span>
           </div>
         </Card>
 
