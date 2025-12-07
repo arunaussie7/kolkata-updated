@@ -143,7 +143,10 @@ const KitchenDashboard = () => {
                             {order.status}
                           </Badge>
                         </div>
-                        <p className="text-sm text-muted-foreground">{new Date(order.timestamp).toLocaleString()}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {order.customerName && <span className="font-medium text-foreground">Customer: {order.customerName} • </span>}
+                          {new Date(order.timestamp).toLocaleString()}
+                        </p>
                       </div>
                       {getStatusButton(order)}
                     </div>

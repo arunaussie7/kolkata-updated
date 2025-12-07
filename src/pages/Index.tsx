@@ -31,6 +31,7 @@ const Index = () => {
             <span className="font-semibold tracking-tight">{restaurantName}</span>
           </div>
           <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={() => navigate('/waiter')}>Waiter</Button>
             <Button variant="ghost" onClick={() => navigate('/login')}>Staff</Button>
             <Button onClick={() => navigate('/menu')}>Menu</Button>
           </div>

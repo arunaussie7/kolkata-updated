@@ -8,6 +8,8 @@ export interface MenuItem {
   // Optional stock linkage for automatic deductions
   stockItemId?: string;
   stockUsage?: number; // how many stock units per one menu item
+  available?: boolean; // available/not available
+  temporarilyStopped?: boolean; // temporarily stopped
 }
 
 export interface CartItem extends MenuItem {

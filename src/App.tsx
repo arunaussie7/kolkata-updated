@@ -14,6 +14,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 import Signup from "./pages/Signup";
 import Payment from "./pages/Payment";
+import Waiter from "./pages/Waiter";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
             <Route path="/cart" element={<Cart />} />
             <Route path="/payment" element={<Payment />} />
             <Route path="/track/:orderId" element={<OrderTracking />} />
+            <Route path="/waiter" element={<Waiter />} />
             <Route path="/kitchen" element={<Guard role="kitchen"><KitchenDashboard /></Guard>} />
             <Route path="/admin" element={<Guard role="admin"><AdminDashboard /></Guard>} />
             <Route path="*" element={<NotFound />} />

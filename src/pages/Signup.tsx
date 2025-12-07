@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import { ChefHat } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 
@@ -30,19 +31,48 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-muted/30 to-background p-4">
-      <Card className="w-full max-w-md p-8 shadow-lg">
-        <h1 className="text-2xl font-bold mb-6">Kitchen Signup</h1>
-        <div className="space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50 p-4">
+      <Card className="w-full max-w-md p-8 shadow-xl border-0">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-600 mb-4">
+            <ChefHat className="h-8 w-8 text-white" />
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Kitchen Registration
+          </h1>
+          <p className="text-gray-600 text-sm">Register for kitchen staff access</p>
+        </div>
+        <div className="space-y-5">
           <div className="space-y-2">
-            <Label>Email</Label>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="kitchen@restaurant.com" />
+            <Label className="text-sm font-medium text-gray-700">Email Address</Label>
+            <Input 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              placeholder="kitchen@restaurant.com"
+              className="h-11"
+            />
           </div>
           <div className="space-y-2">
-            <Label>Password</Label>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+            <Label className="text-sm font-medium text-gray-700">Password</Label>
+            <Input 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              placeholder="Enter your password"
+              className="h-11"
+            />
           </div>
-          <Button className="w-full" onClick={onSubmit} disabled={loading}>{loading ? 'Signing up...' : 'Sign up'}</Button>
+          <Button 
+            className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm" 
+            onClick={onSubmit} 
+            disabled={loading}
+          >
+            {loading ? 'Signing up...' : 'Sign up'}
+          </Button>
+          <p className="text-xs text-gray-600 text-center mt-4">
+            Already have an account? <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium underline">Sign in</Link>
+          </p>
         </div>
       </Card>
     </div>
